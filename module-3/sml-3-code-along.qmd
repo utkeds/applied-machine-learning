@@ -1,0 +1,238 @@
+---
+title: "Adding Metrics to a Workflow"
+subtitle: "Code Along"
+format:
+  revealjs: 
+    slide-number: c/t
+    progress: true
+    chalkboard: 
+      buttons: false
+    preview-links: auto
+    logo: img/LASERLogoB.png
+    theme: [default, css/laser.scss]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    footer: <a href=https://www.go.ncsu.edu/laser-institute>go.ncsu.edu/laser-institute
+jupyter: python3
+---
+
+
+```{r}
+# load all the relevant packages
+pacman::p_load(pacman, knitr, tidyverse, readxl, tidymodels)
+```
+
+# Getting started
+
+## Process
+
+- Again, create a .R file in `/module-3`
+- Then, run copy and paste the code in this presentation as we talk through each step
+
+## Quick discussion
+
+- What are the benefits of using metrics beyond "Accuracy"?
+- Why is feature engineering a useful step?
+
+# Code-along: R
+
+::: {.panel-tabset}
+## 0.
+
+**Loading, setting up: create a .R file in /module-3 and run this code**
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+library(tidymodels)
+
+pokemon <- read_csv("data/pokemon-data.csv")
+
+pokemon %>%
+    glimpse()
+
+pokemon %>% 
+    count(early_gen) # distribution of early vs later generations
+```
+
+## 1.
+
+```{r}
+#| eval: false
+#| echo: true
+
+train_test_split <- initial_split(pokemon, prop = .70)
+
+data_train <- training(train_test_split)
+```
+
+## 2.
+
+```{r}
+#| eval: false
+#| echo: true
+
+my_rec <- recipe(early_gen ~ height_m + weight_kg + hp, data = data_train) %>% 
+    step_mutate(early_gen = as.factor(early_gen))
+```
+
+## 3.
+
+```{r}
+#| eval: false
+#| echo: true
+
+my_mod <-
+    logistic_reg() %>% 
+    set_engine("glm") %>%
+    set_mode("classification")
+
+my_wf <-
+    workflow() %>%
+    add_model(my_mod) %>% 
+    add_recipe(my_rec)
+```
+
+## 4.
+
+**Model building with training data**
+
+```{r}
+#| eval: false
+#| echo: true
+
+class_metrics <- metric_set(accuracy, sensitivity, specificity, ppv, npv, kap) # this is new
+final_fit <- last_fit(my_wf, train_test_split, metrics = class_metrics)
+```
+
+## 4.
+
+**Model evaluating with testing data**
+
+```{r}
+#| eval: false
+#| echo: true
+
+fit_model <- last_fit(my_wf, train_test_split)
+
+```
+
+## 5.
+
+**Only run this once you're done training/messing with your model!; this way, these estimates will be unbiased**
+
+```{r}
+#| eval: false
+#| echo: true
+
+final_fit %>%
+    collect_metrics()
+```
+
+:::
+
+# Code-along: python
+
+::: {.panel-tabset}
+## 0.
+
+**Loading, setting up: create a .py file in /module-3 and run this code**
+
+```{python}
+#| eval: false
+#| echo: true
+import pandas as pd 
+
+pokemon_df = pd.read_csv("../module-2/data/pokemon-data.csv")
+pokemon_df['early_gen'].value_counts()
+```
+
+## 1.
+
+**Train-test split the dataset**
+```{python}
+#| eval: false
+#| echo: true
+from sklearn.model_selection import train_test_split
+train_df, test_df = train_test_split(pokemon_df, test_size=0.3)
+```
+
+## 2.
+
+**Specify the model formula and fit it to the training dataset**
+
+```{python}
+#| eval: false
+#| echo: true
+# predicting early generation status based on height, weight, and HP
+import statsmodels.formula.api as smf
+
+model = smf.logit('early_gen ~ height_m + weight_kg + hp', data=train_df).fit()
+```
+
+## 3.
+
+**Make predictions on test dataset**
+
+```{python}
+#| eval: false
+#| echo: true
+y_pred_prob = model.predict(test_df)
+
+# Convert the predictions from a probability to a binary outcome
+y_preds = (y_pred_prob >= 0.5).astype(int)
+
+y_actual = test_df['early_gen'].astype(int)
+```
+
+## 4.
+
+**Calculate model metrics**
+
+```{python}
+#| eval: false
+#| echo: true
+from sklearn.metrics import accuracy_score, recall_score, precision_score, confusion_matrix, cohen_kappa_score
+
+# Metrics we've seen: 
+accuracy = accuracy_score(y_actual, y_preds)
+
+# New metrics
+precision = precision_score(y_actual, y_preds, pos_label=1)
+kappa = cohen_kappa_score(y_actual, y_preds)
+
+# We'll learn more about the confusion matrix in the case study
+true_negative, false_positive, false_negative, true_positive = confusion_matrix(y_actual, y_preds).ravel()
+sensitivity = true_positive / (true_positive + false_negative)  # or the sklearn.metrics recall_score function
+specificity = true_negative / (true_negative + false_positive)
+negative_predictive_value = true_negative / (true_negative + false_negative)
+```
+
+
+## 5.
+
+**Evaluate metrics**
+
+```{python}
+#| eval: false
+#| echo: true
+metrics = {
+    "accuracy": accuracy,
+    "sensitivity": sensitivity,
+    "specificity": specificity,
+    "precision": precision,
+    "negative_predictive_value": negative_predictive_value,
+    "cohen_kappa": kappa
+}
+
+for key, value in metrics.items(): 
+    print(f'{key}: {round(value, 3)}')
+```
+
+:::
+
+# Discussion
+
+- What are things you consider when choosing which metric(s) to interpret for a particular analysis?

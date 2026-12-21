@@ -1,0 +1,51 @@
+---
+title: "Considering Models for Inference and Models for Prediction"
+subtitle: "Readings"
+author: "LASER Institute"
+date: today 
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    toc-location: right
+theme:
+  light: simplex
+  dark: cyborg
+editor: visual
+---
+
+## Overview
+
+The goal of this module is to begin to understand how a supervised machine learning (i.e., a predictive model) differs from a more traditional regression model.
+
+## Readings
+
+**These readings are all in the `/lit` folder in the main directory for supervised-machine-learning.**
+
+> Brooks, C., & Thompson, C. (2017). Predictive modelling in teaching and learning. In C. Lang, G. Siemens, A. F. Wise, & D. Gašević (Eds.), *Handbook of learning analytics* (pp. 61–68). Society for Learning Analytics Research (SoLAR). https://doi.org/10.18608/hla17.005
+
+> Jaquette, O., & Parra, E. E. (2013). Using IPEDS for panel analyses: Core concepts, data challenges, and empirical applications. In M. B. Paulsen (Ed.), *Higher education: Handbook of theory and research* (Vol. 28, pp. 467–533). Dordrecht, Netherlands: Springer.
+
+> Zong, C., & Davis, A. (2022). Modeling university retention and graduation rates using IPEDS. *Journal of College Student Retention: Research, Theory & Practice.* Advance online publication. https://doi.org/10.1177/15210251221074379
+
+## Reflection
+
+To help guide your reflection on the readings, a set of guiding questions are provided below. After you have had a chance to work through one or more of the readings, **we encourage you to contribute to our learning community by creating a new post to our supervised-machine-learning channel on [Slack](http://laser-scholars.slack.com/)**. Your post might contain a response to one or more of the guiding questions, questions you still have about the topics addressed, or insights gained into your own research.
+
+### Brooks & Thompson (2017)
+
+-   The authors distinguish between explanatory and predictive modeling. Discuss the key differences between these two approaches and provide examples of how each can be applied in educational settings.
+
+-   Reflect on the ethical considerations of using supervised machine learning in educational contexts. What are the potential ethics-related risks, and how can institutions ensure that their use of predictive analytics promotes equity and fairness among students?
+
+### Jaquette & Parra (2013)
+
+-   What are some of the attributes of IPEDS that make it useful for research?
+
+-   How could you use data to answer a question related to your research interests?
+
+### Zong and Davis (2022)
+
+-   Zong and Davis utilize the Integrated Postsecondary Education Data System (IPEDS) to model university retention and graduation rates. What are the strengths and limitations of using IPEDS data for this purpose, and how might these affect the study's conclusions?
+
+-   Discuss the potential impact of predictive modeling on university policy and student support services. How can universities implement these findings to enhance student retention and graduation rates effectively?

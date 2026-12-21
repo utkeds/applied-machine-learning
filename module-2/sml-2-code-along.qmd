@@ -1,0 +1,186 @@
+---
+title: "How to Split Data into Training and Testing Sets"
+subtitle: "Code Along"
+format:
+  revealjs: 
+    slide-number: c/t
+    progress: true
+    chalkboard: 
+      buttons: false
+    preview-links: auto
+    logo: img/LASERLogoB.png
+    theme: [default, css/laser.scss]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    footer: <a href=https://www.go.ncsu.edu/laser-institute>go.ncsu.edu/laser-institute
+---
+```{r}
+#| include: false
+reticulate::py_install("pandas")
+reticulate::py_install("numpy")
+reticulate::py_install("statsmodels")
+reticulate::py_install("scikit-learn")
+```
+
+```{r}
+#| echo: false
+# then load all the relevant packages
+pacman::p_load(pacman, knitr, tidyverse, readxl)
+```
+
+# Getting started
+
+## Process
+
+- Again, create an `.R` (or `.py`) file --- this time in `/module-2`
+- Then, run copy and paste the code in this presentation as we talk through each step
+
+## Quick discussion
+
+- Which parts of the supervised machine learning process is most unclear?
+
+# Code-along
+
+## R Code
+
+::: {.panel-tabset}
+
+## 0
+
+**Loading, setting up**
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+library(tidymodels)
+
+pokemon <- read_csv("data/pokemon-data.csv")
+
+pokemon %>% 
+    glimpse()
+```
+
+## 1
+
+**Split data**
+
+```{r}
+#| echo: true
+#| eval: false
+
+pokemon_split <- initial_split(pokemon, prop = 0.8)
+train <- training(pokemon_split)
+test <- testing(pokemon_split)
+```
+
+## 2
+
+**Engineer features**
+
+```{r}
+#| echo: true
+#| eval: false
+
+pokemon_recipe <- recipe(early_gen ~ height_m + weight_kg + hp, 
+                         data = train) %>% 
+    step_mutate(early_gen = as.factor(early_gen))
+```
+
+## 3
+
+**Specify recipe, model, and workflow**
+
+```{r}
+#| echo: true
+#| eval: false
+
+my_mod <- logistic_reg() %>%
+    set_engine("glm") %>%
+    set_mode("classification")
+
+my_wf <- workflow() %>%
+    add_recipe(pokemon_recipe) %>%
+    add_model(my_mod)
+```
+
+## 4
+
+**Fit model**
+
+```{r}
+#| echo: true
+#| eval: false
+
+log_reg_fit <- last_fit(my_wf, pokemon_split)
+```
+
+## 5
+
+**Evaluate accuracy**
+
+```{r}
+#| echo: true
+#| eval: false
+
+collect_metrics(log_reg_fit)
+```
+
+:::
+
+## Python Code
+
+::: panel-tabset
+## 0
+
+**Data loading, setting up**
+
+```{python}
+#| eval: false
+#| echo: true
+import pandas as pd 
+
+pokemon_df = pd.read_csv('data/pokemon-data.csv')
+
+pokemon_df.head()
+```
+
+## 1
+
+**Split data**
+
+```{python}
+#| eval: false
+#| echo: true
+from sklearn.model_selection import train_test_split  # import the built in train-test split tool from sci-kit learn.
+
+train_df, test_df = train_test_split(pokemon_df, test_size=0.2, random_state=42)  
+```
+
+## 2
+
+**Fit model**
+
+```{python}
+#| eval: false
+#| echo: true
+import statsmodels.formula.api as smf
+
+model = smf.logit('early_gen ~ height_m + weight_kg + hp', data=train_df).fit()
+```
+
+## 3
+
+**evaluate model**
+
+```{python}
+#| eval: false
+#| echo: true 
+model.summary()
+```
+:::
+
+# Discussion
+
+- In the big picture, what is the use of the training data relative to the testing data?

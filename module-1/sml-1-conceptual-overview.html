@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="sml-1-conceptual-overview_files/libs/clipboard/clipboard.min.js"></script>
+<script src="sml-1-conceptual-overview_files/libs/quarto-html/tabby.min.js"></script>
+<script src="sml-1-conceptual-overview_files/libs/quarto-html/popper.min.js"></script>
+<script src="sml-1-conceptual-overview_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="sml-1-conceptual-overview_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="sml-1-conceptual-overview_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="sml-1-conceptual-overview_files/libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.40">
+
+  <title>What is Supervised Machine Learning?</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="sml-1-conceptual-overview_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="sml-1-conceptual-overview_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="sml-1-conceptual-overview_files/libs/revealjs/dist/theme/quarto-d8833ab8e240571a9cd8beb07a4bd96e.css">
+  <link href="sml-1-conceptual-overview_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="sml-1-conceptual-overview_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="sml-1-conceptual-overview_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="sml-1-conceptual-overview_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="sml-1-conceptual-overview_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="sml-1-conceptual-overview_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">What is Supervised Machine Learning?</h1>
+  <p class="subtitle">Conceptual Overview</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="agenda" class="title-slide slide level1 center">
+<h1>Agenda</h1>
+<ul>
+<li>Purpose and Agenda</li>
+<li>Discussion 1</li>
+<li>Key Concept: LASER framework</li>
+<li>Key Concept: Machine Learning</li>
+<li>Discussion 2</li>
+<li>Modules Overview</li>
+<li>What’s Next</li>
+</ul>
+<aside class="notes">
+<p>This is the rough structure used for all four module’s conceptual overview presentations.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+
+<section>
+<section id="purpose-and-agenda" class="title-slide slide level1 center">
+<h1>Purpose and Agenda</h1>
+
+</section>
+<section id="purpose-all-modules" class="slide level2">
+<h2>Purpose (All Modules!)</h2>
+<p>Machine learning is increasingly prevalent in our lives—and in educational contexts. Its role in educational research and practice is growing, albeit with some challenges and even controversy. These modules are designed to familiarize you with supervised machine learning and its applications in STEM education research. Throughout the module, we’ll explore four key questions that correspond to the focus of each of the four modules. By the end, you will have a deep understanding of the key characteristics of supervised machine learning and how to implement supervised machine learning workflows in R and Python.</p>
+<aside class="notes">
+<p>This is from the overview of the module – it is just a high-level overview of the topic.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="discussion-1" class="title-slide slide level1 center">
+<h1>Discussion 1</h1>
+
+</section>
+<section id="discussion-questions" class="slide level2">
+<h2>Discussion Questions</h2>
+<aside class="notes">
+<p>The discussions that follow are optional, but they can be really rich.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="getting-started" class="slide level2">
+<h2>Getting Started</h2>
+<ul>
+<li>Explain why are you interested in machine learning.</li>
+</ul>
+<aside class="notes">
+<p>This is really just to get people talking - low stakes! Look for ideas related to supervised ML.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="digging-deeper" class="slide level2">
+<h2>Digging Deeper</h2>
+<ul>
+<li>Is there a specific use case of machine learning in which you are especially interested? Consider the data and purpose.</li>
+</ul>
+<aside class="notes">
+<p>Like the above, this is meant to elicit thoughts on SML - try to draw those out, or point out cases of unsupervised ML or regression and try to contrast those.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="key-concept-laser-frame" class="title-slide slide level1 center">
+<h1>Key Concept: LASER frame</h1>
+
+</section>
+<section id="overview" class="slide level2">
+<h2>Overview</h2>
+
+<img data-src="https://sbkellogg.github.io/eci-589/unit-1/img/workflow.png" style="width:80.0%" alt="" class="r-stretch"><aside class="notes">
+<p>Note that we go into more depth in the case study, but we present this here as the common framework used across all of the modules (not only SML).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-five-steps" class="slide level2">
+<h2>The Five Steps</h2>
+<ol type="1">
+<li><p><strong>Prepare</strong>: Prior to analysis, we’ll look at the context from which our data came, formulate a basic research question, and get introduced the {tidymodels} packages for machine learning.</p></li>
+<li><p><strong>Wrangle</strong>: Wrangling data entails the work of cleaning, transforming, and merging data. In Part 2 we focus on importing CSV files and modifying some of our variables.</p></li>
+<li><p><strong>Explore</strong>: We take a quick look at our variables of interest and do some basic “feature engineering” by creating some new variables we think will be predictive of students at risk.</p></li>
+<li><p><strong>Model:</strong> We dive deeper into the five steps in our supervised machine learning process, focusing on the mechanics of <strong>making predictions</strong>.</p></li>
+<li><p><strong>Communicate:</strong> To wrap up our case study, we’ll create our first “data product” and share our analyses and findings by creating our first web page using R Markdown.</p></li>
+</ol>
+</section></section>
+<section>
+<section id="key-concept-machine-learning" class="title-slide slide level1 center">
+<h1>Key Concept: Machine Learning</h1>
+
+</section>
+<section id="lets-get-a-feel-for-it-machine-learning" class="slide level2">
+<h2>Let’s get a “feel” for it machine learning</h2>
+<p>Google’s Teachable Machine!</p>
+<p><a href="https://teachablemachine.withgoogle.com/" class="uri">https://teachablemachine.withgoogle.com/</a></p>
+<p><em>What’s going on here?</em></p>
+<aside class="notes">
+<p>This is meant to give learners a sense for how SML can work in a very simple way - by training a model on video you can record directly through your computer. Some ideas: can you train a model to identify a pen and a pencil? A thumbs up and a thumbs down? A smile or a frown? The flexibility is the fun part! Try it out first.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="defining-ai-and-ml" class="slide level2">
+<h2>Defining AI and ML</h2>
+<ul>
+<li><em>Artificial Intelligence (AI)</em> (i.e., <a href="https://openai.com/api/">GPT-4</a>): Simulating human intelligence through the use of computers</li>
+<li><em>Machine learning (ML)</em>: A subset of AI focused on how computers acquire new information/knowledge</li>
+</ul>
+<p>This definition leaves a lot of space for a range of approaches to ML.</p>
+<aside class="notes">
+<p>There are other definitions, but these are generally helpful and fairly pragmatic.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="supervised-ml-or-sml" class="slide level2">
+<h2>Supervised ML (or SML)</h2>
+<ul>
+<li>Requires <em>coded data</em>, or data with a known outcome</li>
+<li>Uses coded/outcome data to train an algorithm</li>
+<li>Uses that algorithm to <strong>predict the codes/outcomes for new data</strong> (data not used during the training)</li>
+<li>Can take the form of a <em>classification</em> (predicting a dichotomous or categorical outcome) or a <em>regression</em> (predicting a continuous outcome)</li>
+<li>Algorithms include:
+<ul>
+<li><a href="https://web.stanford.edu/~hastie/ElemStatLearn/">Linear regression (really!)</a></li>
+<li>Logistic regression</li>
+<li>Random forest</li>
+<li>Neural network</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>A key here is that SML is not about the algorithm, it’s more about the aim and use.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-kind-of-coded-data" class="slide level2">
+<h2>What kind of coded data?</h2>
+<blockquote>
+<p>Want to detect spam? Get samples of spam messages. Want to forecast stocks? Find the price history. Want to find out user preferences? Parse their activities on Facebook (no, Mark, stop collecting it, enough!) (from <a href="https://vas3k.com/blog/machine_learning/">ML for Everyone</a>)</p>
+</blockquote>
+<p>In educational research:</p>
+<ul>
+<li>Assessment data (e.g., <a href="https://link.springer.com/article/10.1007/s10956-020-09895-9">1</a>)</li>
+<li>Data from log files (“trace data”) (e.g., <a href="https://www.tandfonline.com/doi/full/10.1080/10508406.2013.837391?casa_token=-8Fm2KCFJ30AAAAA%3Altbc8Y8ci_z-uLJx4se9tgvru9mzm3yqCTFi12ndJ5uM6RDl5YJGG6_4KpUgIK5BYa_Ildeh2qogoQ">1</a>)</li>
+<li>Open-ended written responses (e.g., <a href="https://link.springer.com/article/10.1007/s10956-020-09889-7">1</a>, <a href="https://doi.org/10.1007/s11423-020-09761-w">2</a>)</li>
+<li>Achievement data (i.e., end-of-course grades) (e.g., <a href="https://link.springer.com/article/10.1007/s10956-020-09888-8">1</a>, <a href="https://search.proquest.com/docview/2343734516?pq-origsite=gscholar&amp;fromopenview=true">2</a>)</li>
+</ul>
+<aside class="notes">
+<p>These are all different examples of using SML.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-is-this-different-from-regression" class="slide level2">
+<h2>How is this different from regression?</h2>
+<p>The <em>aim</em> is different, the algorithms and methods of estimation are not (or, are differences in degree, rather than in kind).</p>
+<p>In a linear regression, our aim is to estimate parameters, such as <span class="math inline">\(\beta_0\)</span> (intercept) and <span class="math inline">\(\beta_1\)</span> (slope), and to make inferences about them that are not biased by our particular sample.</p>
+<p>In a SML approach, we can use the same linear regression model, but with a goal other than making unbiased inferences about the <span class="math inline">\(\beta\)</span> parameters:</p>
+<p>In supervised ML, our goal is to minimize the difference between a known <span class="math inline">\(y\)</span> and our predictions, <span class="math inline">\(\hat{y}\)</span>.</p>
+<aside class="notes">
+<p>The key point remains that it’s not about the algorithm, but rather about the intended use.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="its-the-same" class="slide level2">
+<h2>It’s the same!</h2>
+<p>We can use the same model for an inferential <strong>or</strong> an SML approach:</p>
+<p><span class="math inline">\(y\)</span> = <span class="math inline">\(b_0\)</span> + <span class="math inline">\(b_1\)</span> + … + <span class="math inline">\(e\)</span></p>
+<p>If we are interested in making inferences about a particular <span class="math inline">\(b\)</span> (e.g., <span class="math inline">\(b_1\)</span>), we can use theory and prior research to include particular predictors. This often favors <strong>transparent models</strong> where we understand <em>how</em> predictors relate to <span class="math inline">\(y\)</span>.</p>
+<p>If we are interested in making the best possible predictions, we can potentially add more predictor variables than is common when using traditional (i.e., inferential) models</p>
+<aside class="notes">
+<p>The same algorithm can be used for both inferential or SML approaches.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="but-different" class="slide level2">
+<h2>But different!</h2>
+<p>This <em>predictive goal of SML</em> means that we can do things differently:</p>
+<ul>
+<li>Multicollinearity is not necessarily an issue because we do not care <em>as much</em> to make inferences about individual parameters.</li>
+<li>Because interpreting specific parameters is <em>less</em> of a primary interest (though often still valuable!), we can use a great deal more predictors.</li>
+<li>We focus on how accurately a <em>trained</em> model can predict the values in <em>test</em> data.</li>
+<li>We can make our models very complex - leading to different levels of interpretability.</li>
+</ul>
+<aside class="notes">
+<p>Here, the key point is that we can do things a bit differently given our different goal.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-spectrum-of-interpretability" class="slide level2">
+<h2>A Spectrum of Interpretability</h2>
+<ul>
+<li><strong>Transparent Box:</strong> Models where the relationship between inputs and outputs is clear.
+<ul>
+<li><em>Example:</em> Linear Regression (coefficients have direct meaning).</li>
+<li>Often preferred for <em>inference</em>.</li>
+</ul></li>
+<li><strong>Black Box:</strong> Models where the internal logic is complex and opaque.
+<ul>
+<li><em>Example:</em> Deep Neural Networks.</li>
+<li>Often used when <em>predictive accuracy</em> is the absolute priority.</li>
+</ul></li>
+<li><strong>Gray Box:</strong> Models offering some insight, but less direct than transparent ones.
+<ul>
+<li><em>Example:</em> Decision Trees, Random Forests (can see feature importance).</li>
+<li>Represents a middle ground.</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>This is meant to open the door a bit to models that blend between inferential and SML approaches.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="okay-really-complex" class="slide level2">
+<h2>Okay, <em>really</em> complex</h2>
+<p>The focus on prediction opens the door to highly complex models:</p>
+<ul>
+<li><strong>Often “Black Box”:</strong>
+<ul>
+<li>Neural/deep networks (e.g., GPT-4 with &gt;1 Trillion parameters)</li>
+</ul></li>
+<li><strong>Often “Gray Box” (can vary):</strong>
+<ul>
+<li>Decision trees (interpretable path, but complex forests)</li>
+<li>Extensions: Bagging (Bootstrap Aggregating), Random Forests</li>
+<li>Boosting methods (combining weak learners)</li>
+</ul></li>
+<li><strong>Different Forms:</strong>
+<ul>
+<li><em>k</em>-nearest neighbors (instance-based, less of a “model” in the traditional sense)</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>This expands on the points on the last slide and includes algorithms that are fundamentally different – they aren’t really “boxes” in the sense the models are - they’re rules-based, and while the rules can be interrogated, the process is fairly scrutinizable (but really complex!).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="choose-your-approach-wisely" class="slide level2">
+<h2>Choose Your Approach Wisely</h2>
+<p>There’s no single “best” way; the right tools depend on your goals:</p>
+<ul>
+<li><p><strong>What is your ultimate aim?</strong></p>
+<ul>
+<li>Understanding specific relationships (inference -&gt; lean transparent)?</li>
+<li>Making the most accurate predictions possible (prediction -&gt; maybe black box is okay)?</li>
+<li>A balance of both (prediction + some explanation -&gt; gray box)?</li>
+</ul></li>
+<li><p><strong>Don’t look for a magic answer!</strong> No model perfectly reflects reality. Resist the urge to let the model “tell you the answer” without critical thought.</p></li>
+<li><p><strong>Understand your tools:</strong> Even if prediction is the goal, knowing <em>how</em> your chosen model works (its assumptions, strengths, weaknesses) helps you:</p></li>
+</ul>
+<aside class="notes">
+<p>This invites students to really think hard about what they are trying to do.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="unsupervised-ml" class="slide level2">
+<h2>Unsupervised ML</h2>
+<ul>
+<li>Does not require coded data; one way to think about unsupervised ML is that its purpose is to discover codes/labels</li>
+<li>Can be used in an <em>exploratory mode</em> (see <a href="https://journals.sagepub.com/doi/full/10.1177/0049124118769114?casa_token=EV5XH31qbyAAAAAA%3AFg09JQ1XHOOzlxYT2SSJ06vZv0jG-s4Qfz8oDIQwh2jrZ-jrHNr7xZYL2FwnZtZiokhPalvV1RL2Bw">Nelson, 2020</a>)</li>
+<li><strong>Warning</strong>: The results of unsupervised ML <em>cannot</em> directly be used to provide codes/outcomes for supervised ML techniques</li>
+<li>Algorithms include:
+<ul>
+<li>Cluster analysis and <a href="https://cran.r-project.org/web/packages/tidyLPA/vignettes/Introduction_to_tidyLPA.html">Latent Profile Analysis</a></li>
+<li><a href="https://web.stanford.edu/~hastie/ElemStatLearn/">Principle Components Analysis (really!)</a></li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>This is <em>not</em> the focus of any of the materials for SML, but students can pursue these techniques outside of LASER, of course, and the basis in SML can help.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="inferential-statistics" class="slide level2">
+<h2>Inferential statistics</h2>
+<ul>
+<li>Principally concerned about making inferences about parameters (e.g., <span class="math inline">\(B\)</span> coefficients)</li>
+<li>Also involved with building a model that explains variation in the outcome</li>
+<li>Examples:
+<ul>
+<li>Linear regression</li>
+<li>Multi-level models</li>
+<li>Structural equation models</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>Many students will be familiar with regression, and it’s a nice touch point here.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="reinforcement-learning" class="slide level2">
+<h2>Reinforcement Learning</h2>
+<ul>
+<li><p><strong>What It Is:</strong><br>
+A framework where an agent learns to make decisions by interacting with an environment.</p></li>
+<li><p><strong>Core Components:</strong></p>
+<ul>
+<li><strong>Agent:</strong> The decision-maker.<br>
+</li>
+<li><strong>Environment:</strong> Where the agent operates.<br>
+</li>
+<li><strong>Actions &amp; Rewards:</strong> Choices made by the agent and feedback (reward or penalty) from the environment.</li>
+</ul></li>
+<li><p><strong>Key Idea:</strong><br>
+Learning through trial and error to maximize long-term rewards.</p></li>
+</ul>
+</section>
+<section id="which-technique-should-i-choose" class="slide level2">
+<h2>Which technique should I choose?</h2>
+<p>Do you have coded data or data with a known outcome – let’s say about K-12 students – and, do you want to:</p>
+<ul>
+<li><em>Predict</em> how other students with similar data (but without a known outcome) perform?</li>
+<li><em>Scale</em> coding that you have done for a sample of data to a larger sample?</li>
+<li><em>Provide timely or instantaneous feedback</em>, like in many learning analytics systems?</li>
+</ul>
+<p><strong>Supervised methods may be your best bet</strong></p>
+</section>
+<section id="which-technique-should-i-choose-1" class="slide level2">
+<h2>Which technique should I choose?</h2>
+<p>Do you not yet have codes/outcomes – and do you want to?</p>
+<ul>
+<li><em>Achieve a starting point</em> for qualitative coding, perhaps in a <a href="https://journals.sagepub.com/doi/full/10.1177/0049124117729703">“computational grounded theory”</a> mode?</li>
+<li><em>Discover groups or patterns in your data</em> that may be of interest?</li>
+<li><em>Reduce the number of variables in your dataset</em> to a smaller, but perhaps nearly as explanatory/predictive - set of variables?</li>
+</ul>
+<p><strong>Unsupervised methods may be helpful</strong></p>
+</section>
+<section id="which-technique-should-i-choose-2" class="slide level2">
+<h2>Which technique should I choose?</h2>
+<p>Do you want to say something about one or several variables’ relations with an outcome?</p>
+<ul>
+<li>See how one or more variables <em>relates</em> to an outcome</li>
+<li>Understand whether a key variable is <em>has a statistically significantly coefficient</em> in terms of its relation with an outcome of interest</li>
+</ul>
+<p><strong>Inferential statistics may be best</strong></p>
+</section>
+<section id="in-short" class="slide level2">
+<h2>In short</h2>
+<ul>
+<li>If you’re interested in explaining relations, choose inferential statistics</li>
+<li>If you’re interested in making predictions, choose SML</li>
+<li>If you’re interested in exploring patterns in data, choose unsupervised ML</li>
+</ul>
+<div class="footer">
+<p>Some models <em>blend</em> between inferential and SML – we’ll talk about these as we proceed!</p>
+</div>
+</section>
+<section id="how-do-i-select-a-model" class="slide level2">
+<h2>How do I select a model?</h2>
+<p>One general principle is to <strong>start with the simplest useful model</strong> and to <em>build toward more complex models as helpful</em>.</p>
+<p>This principle applies in multiple ways:</p>
+<ul>
+<li>To choose an algorithm, start with simpler models that you can efficiently use and understand</li>
+<li>To carry out feature engineering, understand your predictors well by starting with a subset</li>
+<li>To tune an algorithm, start with a relatively simple set of tuning parameters</li>
+</ul>
+<aside class="notes">
+<p>This is a fairly general point, but a helpful one and one that guides this and the following three modules - we start simple and build complexity, as students will see! This helps us understand the model and how and why it’s performing well (or not)!</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section id="discussion-2" class="title-slide slide level1 center">
+<h1>Discussion 2</h1>
+<div class="panel-tabset">
+<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">Reflecting</a></li><li><a href="#tabset-1-2">Applying</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1">
+<ul>
+<li>Think back to the use case (outcome) you mentioned earlier. How does (or could) SML be an appropriate technique to use?</li>
+</ul>
+</div>
+<div id="tabset-1-2">
+<ul>
+<li>Why is it important to <em>predict</em> the outcome?</li>
+</ul>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>This is meant to elicit thoughts from learners on SML, now that we are beginning to develop a language. Learners may mention research questions that sound like they could be answered using traditional inferential methods - lean into those discussions and be open to the possibility that interesting questions do <em>not</em> require SML, and use these conversations to try to shape inferential (i.e., those answerable with regression models and their extensions) questions into predictive (i.e., those answerable with SML) ones.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+
+<section>
+<section id="modules-overview" class="title-slide slide level1 center">
+<h1>Modules Overview</h1>
+
+</section>
+<section id="overview-1" class="slide level2">
+<h2>Overview</h2>
+<div class="panel-tabset">
+<ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">Module 1</a></li><li><a href="#tabset-2-2">Module 2</a></li><li><a href="#tabset-2-3">Module 3</a></li><li><a href="#tabset-2-4">Module 4</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1">
+<p><strong>SML Module 1: Foundations</strong></p>
+<p>How is prediction different from explanation? This module provides a gentle introduction to supervised machine learning by drawing out similarities to and differences from a regression modeling approach. The case study will involve modeling the graduation rate across 1,000s of higher education institutions in the United States using data from the Integrated Postsecondary Education Data System (IPEDS).</p>
+</div>
+<div id="tabset-2-2">
+<p><strong>SML Module 2: Workflows With Training and Testing Data</strong></p>
+<p>Building on the foundations from Module 1, this session delves deeper into the workflows we will use when we are using a SML approach. Particularly, we’ll explore the roles of training and testing data and when to use them in a SML workflow. We’ll predict students’ withdrawal from a course again using the Integrated Postsecondary Education Data System (IPEDS) data.</p>
+</div>
+<div id="tabset-2-3">
+<p><strong>SML Module 3: Interpreting SML Metrics</strong></p>
+<p>How is the interpretation of SML models different from more familiar models? In this module, we’ll explore and work to understand the confusion matrix that can and the various metrics (e.g., precision, recall, PPV, NPV, F-score, and AUC) that are used to interpret how good at making dichotomous predictions SML models are. We’ll again use the OULAD, augmenting the variables we used in Module 1, and we’ll introduce a more complex model—the random forest model—as an alternative to the regression models used in previous modules</p>
+</div>
+<div id="tabset-2-4">
+<p><strong>SML Module 4: Improving Predictions Through Feature Engineering</strong></p>
+<p>How can we improve our predictions? This module introduces the concept of feature engineering to enhance model performance. We’ll explore techniques for creating new variables and refining existing ones to improve prediction accuracy. We also explore cross-validation to revise and refine our model without biasing its predictions. We’ll work with the finest-grained OULAD data—interaction data—to demonstrate key feature engineering steps.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>A key point to make here is that each module introduces a tension/issue that is resolved by the subsequent modules - the first doesn’t use training data, which can lead to over-confident (i.e., biased) metrics of predictive accuracy; the second introduces testing data, but only naively interprets the predictive goodness of the models; the third includes the major components apart from feature engineering and resampling (feature engineering), which is the focus of the fourth. By the fourth, learners will engage will all of the fundamental elements of a supervised machine learning analysis.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="whats-next" class="title-slide slide level1 center">
+<h1>What’s Next</h1>
+
+</section>
+<section id="other-parts-of-this-module" class="slide level2">
+<h2>Other parts of this module</h2>
+<div class="panel-tabset">
+<ul id="tabset-3" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-3-1">Code-along</a></li><li><a href="#tabset-3-2">Readings</a></li><li><a href="#tabset-3-3">Case Study</a></li><li><a href="#tabset-3-4">Badge</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1">
+<ul>
+<li>Uses built-in data (on Pokemon!) to demonstrate the SML workflow</li>
+<li>Compares the use of the same logistic regression model in a regression and SML “mode”</li>
+<li>Introduces the modeling cycle and process</li>
+</ul>
+</div>
+<div id="tabset-3-2">
+<p><strong>Please see <code>sml-1-readings.qmd</code></strong></p>
+<blockquote>
+<p>Brooks, C., &amp; Thompson, C. (2017). Predictive modelling in teaching and learning. <em>Handbook of Learning Analytics</em>, 61-68.</p>
+</blockquote>
+<blockquote>
+<p>Jaquette, O., &amp; Parra, E. E. (2013). Using IPEDS for panel analyses: Core concepts, data challenges, and empirical applications. In <em>Higher Education: Handbook of Theory and Research: Volume 29 (pp.&nbsp;467-533)</em>. Dordrecht: Springer Netherlands.</p>
+</blockquote>
+<blockquote>
+<p>Zong, C., &amp; Davis, A. (2022). Modeling university retention and graduation rates using IPEDS. <em>Journal of College Student Retention:</em> Research, Theory &amp; Practice*. https://journals.sagepub.com/doi/full/10.1177/15210251221074379</p>
+</blockquote>
+</div>
+<div id="tabset-3-3">
+<p><strong>Please see <code>sml-1-case-study.qmd</code></strong></p>
+<ul>
+<li>Building a prediction model for graduate rates using data from National Center for Education Statistics data — IPEDS&lt; specifically</li>
+<li>We’ll use not only the same <em>data</em> but also the same <em>model</em> in two modes - inferential regression modeling and predictive SML, seeing how the key is in how we use the model, not the model type</li>
+<li>Work with peers to complete this, reading the text, following links to resources (and the reading), and then completing the required 👉 Your Turn ⤵ tasks</li>
+<li>A key is available, but we strongly encourage you to use it only at the end to check your work, or if you are completely stuck and have tried our recommended troubleshooting steps: https://docs.google.com/document/d/14Jc-KG3m5k1BvyKWqw7KmDD21IugU5nV5edfJkZyspY/edit</li>
+</ul>
+</div>
+<div id="tabset-3-4">
+<p><strong>Please see <code>sml-1-badge.qmd</code></strong></p>
+<ul>
+<li>Involves applying what you have done through this point in the module to a) extending our model and b) reflecting and planning, after which you will knit and submit your work by publishing to Posit Cloud.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="troubleshooting" class="slide level2">
+<h2>Troubleshooting</h2>
+<ul>
+<li>Please view <a href="https://docs.google.com/document/d/14Jc-KG3m5k1BvyKWqw7KmDD21IugU5nV5edfJkZyspY/edit">this Google doc</a></li>
+<li>Change default settings: Tools -&gt; Global Settings -&gt; Workspace -&gt; DO NOT restore workspace</li>
+<li>Change default settings: Tools -&gt; Global Settings -&gt; Workspace -&gt; Save workspace to .RData NEVER</li>
+<li>Session -&gt; Restart R and Clear Output is a good place to start</li>
+</ul>
+</section>
+<section id="fin" class="slide level2">
+<h2><em>fin</em></h2>
+<p><a href="https://docs.google.com/document/d/14Jc-KG3m5k1BvyKWqw7KmDD21IugU5nV5edfJkZyspY/edit">General troubleshooting tips for R and RStudio</a></p>
+<a href="https://www.go.ncsu.edu/laser-institute">
+</a></section></section><a href="https://www.go.ncsu.edu/laser-institute">
+    </a></div><a href="https://www.go.ncsu.edu/laser-institute">
+  </a><div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="img/LASERLogoB.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p><a href="https://www.go.ncsu.edu/laser-institute">go.ncsu.edu/laser-institute</a></p><a href="https://www.go.ncsu.edu/laser-institute">
+</a></div><a href="https://www.go.ncsu.edu/laser-institute">
+</a></div></div><a href="https://www.go.ncsu.edu/laser-institute">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="sml-1-conceptual-overview_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":false},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1920,
+
+        height: 1080,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 5.0e-2,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
+        }
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
+        }
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
+      });
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
+    
+
+</a></body></html>

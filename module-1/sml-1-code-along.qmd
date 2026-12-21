@@ -1,0 +1,327 @@
+---
+title: "Same Model, Different Analytic Goals"
+subtitle: "Code Along"
+format:
+  revealjs: 
+    slide-number: c/t
+    progress: true
+    chalkboard: 
+      buttons: false
+    preview-links: auto
+    logo: img/LASERLogoB.png
+    theme: [default, css/laser.scss]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    footer: <a href=https://www.go.ncsu.edu/laser-institute>go.ncsu.edu/laser-institute
+---
+
+```{r}
+#| include: false
+reticulate::py_install("pandas")
+reticulate::py_install("numpy")
+reticulate::py_install("statsmodels")
+reticulate::py_install("scikit-learn")
+```
+
+```{r}
+#| echo: false
+# then load all the relevant packages
+pacman::p_load(pacman, knitr, tidyverse, readxl)
+```
+
+## Process
+
+-   Create a .R file in `/module-1`
+-   Then, run copy and paste the code in this presentation as we talk through each step
+
+## Quick discussion
+
+-   What concerns do you have about coding in R (or python)?
+
+**We'll take this part easily!**
+
+# Code-along - Regression
+
+Our aim: What relates to whether a Pokemon is *legendary* -- one that is ["incredibly rare and often very powerful Pokémon"](https://bulbapedia.bulbagarden.net/wiki/Legendary_Pok%C3%A9mon)?
+
+## Data Dictionary
+
+::: {style="font-size: 60%;"}
+| **Column**     | **Type**          | **Description**                                                                         | **Example Values**           |
+|-------------|-------------|-----------------------------------|-------------|
+| **name**       | Character         | The official name of the Pokémon.                                                       | Pikachu, Bulbasaur           |
+| **type_1**     | Categorical       | The primary elemental type. Determines many battle strengths/weaknesses.                | Water, Fire, Grass, Electric |
+| **type_2**     | Categorical       | The secondary elemental type, if applicable (often missing/NA for single-type Pokémon). | Flying, Poison, NA           |
+| **hp**         | Numeric           | Base “Health Points” indicating how much damage a Pokémon can take before fainting.     | 35, 60, 100                  |
+| **attack**     | Numeric           | Base Attack stat. Affects damage dealt by Physical moves.                               | 55, 82, 134                  |
+| **defense**    | Numeric           | Base Defense stat. Affects damage received from Physical moves.                         | 40, 80, 95                   |
+| **sp_atk**     | Numeric           | Base Special Attack stat. Affects damage dealt by Special moves (e.g., Flamethrower).   | 50, 90, 120                  |
+| **sp_def**     | Numeric           | Base Special Defense stat. Affects damage received from Special moves.                  | 50, 85, 125                  |
+| **speed**      | Numeric           | Base Speed stat, determining which Pokémon moves first in battle.                       | 35, 100, 130                 |
+| **generation** | Integer or Factor | Numerical indicator of the game generation the Pokémon was introduced (1, 2, 3, etc.).  | 1, 2, 3                      |
+| **legendary**  | Boolean           | Indicates if the Pokémon is Legendary (TRUE/FALSE, 1/0).                                | FALSE, TRUE                  |
+| **total**      | Numeric           | Sum of all base stats (HP + Attack + Defense + Sp. Atk + Sp. Def + Speed).              | 320, 540, 680                |
+| **height**     | Numeric           | Pokémon’s approximate height (units vary by dataset, often meters).                     | 0.4, 1.7, 2.0                |
+| **weight**     | Numeric           | Pokémon’s approximate weight (units vary by dataset, often kilograms).                  | 6.0, 90.5, 210.0             |
+| **early_gen**  | Numeric           | Whether or not a Pokemon is 1st or 2nd gen                                              | 1, 0                         |
+:::
+
+## R Code
+
+::: panel-tabset
+## 0
+
+**Loading, setting up**
+
+```{r}
+#| eval: false
+#| echo: true
+library(tidyverse)
+
+pokemon <- read_csv("data/pokemon-data.csv")
+
+pokemon %>% 
+    glimpse()
+```
+
+## 1
+
+**Fit model -- we'll just use three variables to begin with a very simple model - how do several variables relate to a Pokemon being legendary**
+
+```{r}
+#| eval: false
+#| echo: true
+
+m1 <- glm(is_legendary ~ height_m + weight_kg + hp,
+          data = pokemon,
+          family = "binomial")
+```
+
+## 2
+
+**Interpret fit statistics, coefficients and standard errors, and p-values**
+
+```{r}
+#| eval: false
+#| echo: true
+
+summary(m1) # what do you notice about the coefficients?
+```
+
+## 3 
+
+**Optionally, convert log-odds coefficients to probabilities**
+
+```{r}
+#| eval: false
+#| echo: true
+
+log_odds <- coef(m1)
+
+odds <- exp(log_odds)
+
+probabilities <- odds / (1 + odds)
+
+results <- tibble(
+  Term = names(log_odds),
+  Log_Odds = log_odds,
+  Odds = odds,
+  Probability = probabilities
+)
+
+results
+```
+
+:::
+
+## Python Code
+
+::: panel-tabset
+## 0
+
+**Loading, setting up**
+
+```{python}
+#| eval: false
+#| echo: true
+import pandas as pd 
+
+pokemon_df = pd.read_csv('data/pokemon-data.csv')
+
+pokemon_df.head()
+```
+
+## 1
+
+**fit model**
+
+```{python}
+#| eval: false
+#| echo: true
+import statsmodels.formula.api as smf
+
+model = smf.logit('is_legendary ~ height_m + weight_kg + hp', data=pokemon_df).fit()
+```
+
+## 2
+
+**evaluate model**
+
+```{python}
+#| eval: false
+#| echo: true 
+model.summary()
+```
+:::
+
+# Code-along - SML
+
+Our aim: How well can we predict whether a Pokemon is *legendary* -- one that is ["incredibly rare and often very powerful Pokémon"](https://bulbapedia.bulbagarden.net/wiki/Legendary_Pok%C3%A9mon)?
+
+## R Code
+
+::: panel-tabset
+## 0
+
+**Loading, setting up**
+
+```{r}
+#| eval: false
+#| echo: true
+
+library(tidymodels)
+```
+
+## 1
+
+**Split data**
+
+```{r}
+#| echo: true
+#| eval: false
+
+# skipped for now, to be introduced in the next module!
+```
+
+## 2
+
+**Engineer features and specify recipe**
+
+```{r}
+#| echo: true
+#| eval: false
+
+pokemon <- pokemon %>% 
+     mutate(is_legendary = as.factor(is_legendary))
+
+pokemon_recipe <- recipe(is_legendary ~ height_m + weight_kg + hp, 
+                         data = pokemon)
+```
+
+## 3
+
+**Set model and workflow**
+
+```{r}
+#| echo: true
+#| eval: false
+
+my_mod <- logistic_reg() %>%
+    set_engine("glm") %>%
+    set_mode("classification")
+
+my_wf <- workflow() %>%
+    add_recipe(pokemon_recipe) %>%
+    add_model(my_mod)
+```
+
+## 4
+
+**Fit model**
+
+```{r}
+#| echo: true
+#| eval: false
+
+log_reg_fit <- fit(my_wf, pokemon)
+```
+
+## 5
+
+**Evaluate accuracy**
+
+```{r}
+#| echo: true
+#| eval: false
+
+pokemon_preds <- predict(log_reg_fit, pokemon, type = "class") %>%
+  bind_cols(pokemon %>% select(is_legendary))
+
+metrics(pokemon_preds, truth = is_legendary, estimate = .pred_class)
+```
+:::
+
+## Python code
+
+::: panel-tabset
+## 0
+
+**Loading, setting up**
+
+```{python}
+#| eval: false
+#| echo: true
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+pokemon_df = pokemon_df.dropna()  # sci-kit learn won't work with rows that have nulls 
+
+
+```
+
+## 1
+
+**Split data**
+
+```{python}
+#| echo: true
+#| eval: false
+
+dependent_col = 'is_legendary'
+independent_cols = ['height_m', 'weight_kg', 'hp']
+
+X = pokemon_df[independent_cols]
+y = pokemon_df[dependent_col]
+```
+
+## 2
+
+**Define and train model**
+
+```{python}
+#| echo: true
+#| eval: false
+model = LogisticRegression()
+model.fit(X, y)  # Fit the model on the entire dataset
+```
+
+## 3
+
+**Predict and Evaluate**
+
+```{python}
+#| echo: true
+#| eval: false
+
+y_preds = model.predict(X)  # Then predict on all the data as if you didn't know the dependent variable
+accuracy = accuracy_score(y, y_preds)  # Compare your predictions vs the actual y's
+
+round(accuracy, 3)
+```
+:::
+
+## Discussion
+
+-   What do you notice about the differences in the output between regression and SML?
+-   What went well? What was frustrating?

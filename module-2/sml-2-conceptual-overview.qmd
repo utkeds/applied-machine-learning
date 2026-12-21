@@ -1,0 +1,323 @@
+---
+title: "Using Training and Testing Data in a Workflow"
+subtitle: "Conceptual Overview"
+format:
+  revealjs: 
+    slide-number: c/t
+    progress: true
+    chalkboard: 
+      buttons: false
+    preview-links: auto
+    logo: img/LASERLogoB.png
+    theme: [default, css/laser.scss]
+    width: 1920
+    height: 1080
+    margin: 0.05
+    footer: <a href=https://www.go.ncsu.edu/laser-institute>go.ncsu.edu/laser-institute
+---
+
+```{r}
+# then load all the relevant packages
+pacman::p_load(pacman, knitr, tidyverse, readxl)
+```
+
+# Purpose and Agenda
+
+Building on the foundations from Module 1, this session delves deeper into the workflows we will use when we are using a SML approach. Particularly, we'll explore the roles of training and testing data and when to use them in a SML workflow. Continuing with the IPEDS data we explored in Module 1, we'll build on our predictions of institutional graduation rates.
+
+## What we'll do in this presentation
+
+- Discussion 1
+- Key Concept #1: Our SML framework
+- Key Concept #2: Training and testing data
+- Key Concept #3: Bias-variance trade-off
+- Discussion 2
+- Introduction to the other parts of this module
+
+# Discussion 1
+
+## Discuss!
+
+:::{.panel-tabset}
+
+## Getting Started
+
+- Provide an example of supervised machine learning in the context of educational research. Discuss why this counts as machine learning.
+
+## Digging Deeper
+
+- Please revisit the "structure" of your machine learning topic of interest - what's the dependent variable, and what are the independent variables? Why do good predictions have value?
+
+:::
+
+# Key Concept #1: Our SML framework
+
+
+## Overview
+
+- We want to make predictions about an outcome of interest based on predictor (or independent) variable(s) that we think are related to the outcome (or dependent variable).
+- We'll continue using [IPEDS, the Integrated Postsecondary Education Data System](https://nces.ed.gov/ipeds/) data to predict institutional graduation rates.
+
+## LASER Frame (reminder)
+
+1. **Prepare**: Prior to analysis, we'll take a look at the context from which our data came, formulate some questions, and load R packages.
+2. **Wrangle**: In the wrangling section, we will learn some basic techniques for manipulating, cleaning, transforming, and merging data.
+3. **Explore**: The processes of wrangling and exploring data often go hand in hand.
+4. **Model**: In this step, we carry out the analysis - here, supervised machine learning.
+5. **Communicate**: Interpreting and communicating the results of our findings is the last step.
+
+## SML Frame (mostly new!)
+
+1. **Split data** (Prepare)  
+2. **Engineer features and write down the recipe** (Wrangle and Explore)  
+3. **Specify the model and workflow** (Model)  
+4. **Fit model** (Model)
+5. **Evaluate accuracy** (Communicate)
+
+**This is the fundamental process we'll follow for this and the next two modules focused on supervised ML**
+
+# Key Concept #2: Training and testing data
+
+## Train vs. test data
+
+- *Train data*: Coded/outcome data that you use to train ("estimate") your model
+- *Validation data<sup>1</sup>*: Data you use to select a particular algorithm
+- *Test ("hold-out") data*: Data that you do not use in any way to train your data
+
+[1] not always/often used, for reasons we'll discuss later
+
+## Algorithms (reminder)
+
+- Algorithms (or estimation procedures - or *models*) refer to the _structure_ and _process_ of estimating the _parameters_ of a model
+- This definition provides a wide range of options for what kinds of algorithms we use (from simple to very complex, as we discuss in a later module)
+- For now, we focus on a familiar, easy to interpret algorithm (e.g., [1](https://dl.acm.org/doi/abs/10.1145/3448139.3448154?casa_token=skmk5XGbDOUAAAAA:Z0Kl4nyjpOGFA6RuFTiiLWaC_KxH1vkQ72Kr0hetXcumRdvu8tPYlCX12AgHr9aS0Fp3L-Uu0p4), also [this](https://linkinghub.elsevier.com/retrieve/pii/S0895435618310813)), _logistic regression_
+- This is a linear model with a binary (*"yes"* or *"no"*) outcome
+- It will be a _basic model_ to start us off!
+
+## Predictions (reminder)
+
+- When doing supervised ML, we focus on predicting an outcome: how well we do this overall and for particular cases (more on how in the next module)
+- We _do not_ focus on inference or explanation (i.e., an "explanatory" model): model fit, statistical significance, effect sizes, etc.
+- **This is a really key difference -- we use different metrics to evaluate what makes for a good model**
+
+## Train vs. test
+
+- A key concept in the context of supervised machine learning is training vs. testing data:
+- Training data: Data we use to **fit** (or train, AKA estimate) a supervised machine learning **model** (AKA algorithm)
+- Testing data: Data we use to see how well our model performs on data not used to fit the model
+- By splitting our data into training and testing _sets_, we can obtain unbiased metrics for how good our model is at predicting
+
+## How does this avoid bias?
+
+- If we used only one data set (i.e., only training data) we could fit a model that does a _really good_ job of making predictions
+- But, this model would likely be _overfit_ --- a model that is too tailored to the specific data in our training set, rather than a model that can be more _generalizable_
+- The big picture, very real risk of not using training and testing data is we think we have a better model than we do
+- We could fit a model that _perfectly_ predicts every outcome in our training data, but when the model sees new (i.e., different) data, it performs very poorly
+- This is **essential** for supervised machine learning; if you review or see a study that only uses a single data set, be skeptical of the prediction metrics!
+
+## Strata
+
+- It is often valuable to conduct a _stratified_ split, based on the proportion or distribution of the dependent variables' values in the dataset
+    - this ensures our training and testing data will not have a misbalance in the dependent variable
+
+# Key concept #3 - Bias - Variance
+
+## What's stopping me from specifying a complex model?
+
+- Nothing too much, apart from computing power, time, and concerns of 
+- A "check" on your work is your predictions on _test_ set data (but, more on this later)
+    - An important way to achieve good performance with test data is to balance between the inherent _bias_ in your algorithm and the _variance_ in the predictions of your algorithm; this is referred to as the **bias-variance** trade-off of _all_ models
+
+## Illustrating the bias-variance tradeoff
+
+```{r, echo = FALSE, fig.align="center", message = FALSE}
+library(ggplot2)
+
+set.seed(5)
+dat = data.frame(x = runif(1000, 0, 12))
+dat$x = sort(dat$x)
+dat$y = with(dat, sin(x * 1.3) * 15 + 3 * (x - 4)^2)
+sigma = with(dat, (exp(x - 5)/(1 + exp(x - 5)) - exp(x - 7)/(1 + exp(x - 7)) * 
+    2) + 1.4) * 6
+dat$yobs = dat$y + rnorm(nrow(dat), mean = 0, sd = sigma)
+
+ggplot(dat, aes(x = x, y = yobs)) +
+  geom_point(color = "darkgray") +
+  ylab("pred")
+
+ggsave("img/bias-variance-data-1.png")
+```
+
+## A strongly biased algorithm (linear model)
+
+```{r, echo = FALSE, fig.align="center", message = FALSE}
+dat = data.frame(x = runif(1000, 0, 12))
+dat$x = sort(dat$x)
+dat$y = with(dat, sin(x * 1.3) * 15 + 3 * (x - 4)^2)
+sigma = with(dat, (exp(x - 5)/(1 + exp(x - 5)) - exp(x - 7)/(1 + exp(x - 7)) * 
+    2) + 1.4) * 6
+dat$yobs = dat$y + rnorm(nrow(dat), mean = 0, sd = sigma)
+
+ggplot(dat, aes(x = x, y = yobs)) +
+  geom_point(color = "darkgray") +
+  geom_smooth(method = "lm") +
+  ylab("pred")
+
+ggsave("img/bias-variance-data-3.png")
+```
+
+## A much less-biased algorithm (GAM/spline)
+
+```{r, echo = FALSE, fig.align="center", message = FALSE}
+set.seed(5)
+dat = data.frame(x = runif(1000, 0, 12))
+dat$x = sort(dat$x)
+dat$y = with(dat, sin(x * 1.3) * 15 + 3 * (x - 4)^2)
+sigma = with(dat, (exp(x - 5)/(1 + exp(x - 5)) - exp(x - 7)/(1 + exp(x - 7)) * 
+    2) + 1.4) * 6
+dat$yobs = dat$y + rnorm(nrow(dat), mean = 0, sd = sigma)
+
+ggplot(dat, aes(x = x, y = yobs)) +
+  geom_point(color = "darkgray") +
+  geom_smooth(method = lm, formula = y ~ splines::bs(x, 10), se = FALSE) +
+  ylab("pred")
+
+ggsave("img/bias-variance-data-5.png")
+```
+
+## Slightly different data (bottom)
+
+```{r, echo = FALSE, echo = FALSE, message = FALSE, include = FALSE}
+dat = data.frame(x = runif(1000, 0, 12))
+dat$x = sort(dat$x)
+dat$y = with(dat, sin(x * 2.3) * 25 + 3 * (x - 3)^2)
+sigma = with(dat, (exp(x - 5)/(1 + exp(x - 5)) - exp(x - 7)/(1 + exp(x - 7)) * 
+    2) + 1.4) * 6
+dat$yobs = dat$y + rnorm(nrow(dat), mean = 0, sd = sigma)
+
+ggplot(dat, aes(x = x, y = yobs)) +
+  geom_point(color = "darkgray") +
+  ylab("pred")
+
+ggsave("img/bias-variance-data-2.png")
+```
+
+::: {.pull-left}
+![](img/bias-variance-data-1.png){width=900}
+:::
+
+::: {.pull-right}
+![](img/bias-variance-data-2.png){width=900}
+
+:::
+
+## Still strong bias, but low variance
+
+```{r, echo = FALSE, fig.align="center", message = FALSE, include = FALSE}
+dat = data.frame(x = runif(1000, 0, 12))
+dat$x = sort(dat$x)
+dat$y = with(dat, sin(x * 2.3) * 25 + 3 * (x - 3)^2)
+sigma = with(dat, (exp(x - 5)/(1 + exp(x - 5)) - exp(x - 7)/(1 + exp(x - 7)) * 
+    2) + 1.4) * 6
+dat$yobs = dat$y + rnorm(nrow(dat), mean = 0, sd = sigma)
+
+ggplot(dat, aes(x = x, y = yobs)) +
+  geom_point(color = "darkgray") +
+  geom_smooth(method = "lm") +
+  ylab("pred")
+
+ggsave("img/bias-variance-data-4.png")
+```
+
+::: {.pull-left}
+![](img/bias-variance-data-3.png){width=900}
+:::
+
+::: {.pull-right}
+![](img/bias-variance-data-4.png){width=900}
+:::
+
+## Low bias, but very high variance
+
+```{r, echo = FALSE, fig.align="center", message = FALSE, include = FALSE}
+dat = data.frame(x = runif(1000, 0, 12))
+dat$x = sort(dat$x)
+dat$y = with(dat, sin(x * 2.3) * 25 + 3 * (x - 3)^2)
+sigma = with(dat, (exp(x - 5)/(1 + exp(x - 5)) - exp(x - 7)/(1 + exp(x - 7)) * 
+    2) + 1.4) * 6
+dat$yobs = dat$y + rnorm(nrow(dat), mean = 0, sd = sigma)
+
+ggplot(dat, aes(x = x, y = yobs)) +
+  geom_point(color = "darkgray") +
+  geom_smooth(method = lm, formula = y ~ splines::bs(x, 10), se = FALSE) +
+  ylab("pred")
+
+ggsave("img/bias-variance-data-6.png")
+```
+
+::: {.pull-left}
+![](img/bias-variance-data-5.png){width=900}
+:::
+
+::: {.pull-right}
+![](img/bias-variance-data-6.png){width=900}
+:::
+
+## The bias-variance tradeoff
+
+#### Bias
+
+- *Definition*: Difference between our known codes/outcomes and our predicted codes/outcomes; difference between $y$ and $\hat{y}$
+- How (in)correct our models' (algorithms') predictions are
+- Models with high bias can fail to capture important relationships—they can be *under-fit* to our data
+- In short, how well our model reflects the patterns in the data
+
+#### Variance
+
+- *Definition*: Using a different sample of data, the difference in $\hat{y}$ values
+- How sensitive our predictions are to the specific sample on which we trained the model
+- Models with high variance can fail to predict different data well
+- In short, how stable the predictions of our model are
+
+#### <center>Regardless of model, we often wish to balance between bias and variance—to balance between under- and over-fitting a model to our data</center>
+
+
+# Discussion 2
+
+::: panel-tabset
+
+## Reflecting
+
+- Why not use our training data to evaluate how good our model is?
+
+## Applying
+
+- What implications (if any) does this module have on how you are thinking of the structure of your machine learning analysis?
+
+:::
+
+# Introduction to the other parts of this module
+
+::: panel-tabset
+
+## Readings
+
+> Breiman, L. (2001). Statistical modeling: The two cultures (with comments and a rejoinder by the author). Statistical science, 16(3), 199-231.
+
+> Estrellado, R. A., Freer, E. A., Mostipak, J., Rosenberg, J. M., & Velásquez, I. C. (2020). *Data science in education using R. Routledge* (c14), Predicting students' final grades using machine learning methods with online course data. http://www.datascienceineducation.com/
+
+## Case study
+
+- Building a prediction model for institutional graduation rates based on IPEDS data
+- Work with peers to complete this, reading the text, following links to resources (and the reading), and then completing the required 👉 Your Turn ⤵ tasks
+- A key is available, but we strongly encourage you to use it only at the end to check your work, or if you are completely stuck and have tried our recommended troubleshooting steps: https://docs.google.com/document/d/14Jc-KG3m5k1BvyKWqw7KmDD21IugU5nV5edfJkZyspY/edit
+
+## Badge
+
+- Involves applying what you have done through this point in the module to a) extending our model and b) reflecting and planning, after which you will knit and submit your work by publishing to Posit Cloud.
+
+:::
+
+# *fin*
+
+[General troubleshooting tips for R and RStudio](https://docs.google.com/document/d/14Jc-KG3m5k1BvyKWqw7KmDD21IugU5nV5edfJkZyspY/edit)
