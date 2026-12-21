@@ -62,3 +62,7 @@ In lieu of a final exam, you will carry out an SML analysis using data of your c
 ## Acknowledgments
 
 Units 1–4, the microcredential, and the supporting literature collection were developed for the [LASER Institute](https://www.fi.ncsu.edu/projects/laser-institute/) and are adapted here with gratitude to the LASER team.
+
+## License
+
+Course materials in this repository are licensed under [CC BY 4.0](LICENSE) ([Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)). The articles in `lit/` are included for course use and remain under their publishers' copyright; this license does not apply to them.
