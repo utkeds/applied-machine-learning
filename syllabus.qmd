@@ -1,0 +1,207 @@
+---
+title: "EHHS 692: Applied Machine Learning in Education, Health, and Human Sciences"
+subtitle: "Spring 2027 • University of Tennessee, Knoxville"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+---
+
+**Meeting Time and Place:** TBD *(update once scheduled)*
+
+**Course Credit Hours:** 3
+
+**Zoom:** *(class-specific link, if hybrid/online sessions are offered)*
+
+**Course Website:** Canvas; course materials at <https://github.com/utkeds/applied-machine-learning>
+
+## Faculty Contact Information
+
+Joshua Rosenberg, Ph.D.
+<jrosenb8@utk.edu>
+
+Office hours: *(days/times)*, and by appointment.
+
+## Course Description
+
+Machine learning is increasingly prevalent in education, health, and the human sciences—in research, in practice, and in everyday tools. This special topics course introduces graduate students to supervised machine learning (SML): what distinguishes a predictive modeling approach from the explanatory modeling most students have encountered in statistics coursework, how to carry out complete SML workflows, and how to interpret and communicate results responsibly. The course then extends the supervised learning framework to newer techniques: using embeddings from local and cloud large language models (LLMs) as features, neural networks, and few- and zero-shot learning. Examples and case studies are drawn from education, health, and human sciences contexts. No prior machine learning experience is required; familiarity with introductory statistics (e.g., regression) and willingness to write code are assumed.
+
+By the end of the course, students will be able to:
+
+1. Articulate how prediction differs from explanation, and judge when an SML approach is (and is not) warranted for a research question in their field.
+2. Implement complete SML workflows—data splitting, feature engineering, resampling/cross-validation, model fitting, and tuning—in R with tidymodels (or Python with scikit-learn).
+3. Interpret and communicate model performance using appropriate metrics (accuracy, precision, recall, PPV/NPV, F-score, AUC) given the aims and stakes of an analysis.
+4. Generate text embeddings from both local and cloud LLMs and use them as features within an SML workflow.
+5. Describe how neural networks relate to and extend familiar models, and evaluate when they add value over simpler alternatives.
+6. Apply and critically evaluate few-shot and zero-shot approaches to classification, validating them against supervised baselines and human coding.
+7. Design, carry out, and report an original SML analysis on data of their choosing.
+
+## Schedule
+
+The course is organized into seven units, each following the same arc: readings (with guiding questions), a conceptual overview, a code-along, a case study with real data, and a badge—a short, applied assessment completed independently.
+
+| Week | Unit | Topic |
+|------|------|-------|
+| 1 | — | Welcome; course overview; tooling setup (R, RStudio/Positron, Quarto, Git/GitHub) |
+| 2–3 | 1 | SML foundations: prediction vs. explanation (IPEDS case study) |
+| 4–5 | 2 | Workflows with training and testing data (OULAD case study) |
+| 6–7 | 3 | Interpreting prediction metrics: the confusion matrix and beyond |
+| 8 | — | *Spring break (adjust to the Spring 2027 academic calendar)* |
+| 9–10 | 4 | Making models better: feature engineering and cross-validation; boosted trees |
+| 11–12 | 5 | Embeddings from local and cloud LLMs as features for SML |
+| 13 | 6 | Neural networks *(flex: full unit, or overview plus final project workshop)* |
+| 14–15 | 7 | Few-shot and zero-shot learning; validating LLM-based classification |
+| Finals | — | Final project due |
+
+The times and dates above are tentative; a finalized schedule will be posted on Canvas.
+
+## Texts
+
+There is no required textbook. All readings—empirical and methodological articles plus chapters from the freely available texts below—will be provided in an open-access manner; you do not need to purchase anything!
+
+- [R for Data Science](https://r4ds.hadley.nz/)
+- [Hands-On Machine Learning with R](https://bradleyboehmke.github.io/HOML/)
+- [Data Science in Education Using R](https://datascienceineducation.com/)
+- [Supervised Machine Learning for Text Analysis in R](https://smltar.com/)
+- [Tidy Modeling with R](https://www.tmwr.org/)
+
+## Required Equipment
+
+You will need a computer (Mac, Windows, or Linux are fine!) on which you can install applications, but you do not need a computer with any particular specifications (speed, storage, etc.) beyond what you use for other courses: whatever you have will work for this course.
+
+The primary software we will be using is R together with RStudio (or Positron), and Quarto for all assignments. Posit Cloud is available as a no-install option. Python versions of most case studies are available (scikit-learn), and you may complete work in either language.
+
+For Units 5 and 7, we will additionally use a local LLM runner (Ollama, which runs small models on your own laptop) and a cloud LLM/embeddings API; free or instructor-provided credits will be arranged, and setup instructions will be provided in class.
+
+## Course Grades
+
+All graded work will count towards your final grade. Your final grade will be determined as follows:
+
+| Assignment | Points |
+|------------|--------|
+| Unit badges (7, lowest dropped) | 40 |
+| Case study write-ups (choose 3 of 7) | 25 |
+| Participation (code-alongs, discussion of readings) | 10 |
+| Final project | 25 |
+| **Total:** | **100** |
+
+Final grades will be assigned in accordance with the UT grading scale:
+
+| Letter Grade | Percentage |
+|--------------|------------|
+| A | 93.01–100 |
+| A− | 90.01–93 |
+| B+ | 87.01–90 |
+| B | 83.01–87 |
+| B− | 80.01–83 |
+| C+ | 77.01–80 |
+| C | 73.01–77 |
+| C− | 70.01–73 |
+| D | 60.01–70 |
+| F | 60 and below |
+
+## Assignment Descriptions
+
+**Unit badges.** Each unit ends with a badge: a short, applied task completed independently in a Quarto document (analyze a variation of the unit's data, interpret results, connect to your own research area). Seven badges; the lowest is dropped. Each badge may be revised once after feedback.
+
+**Case study write-ups.** For three units of your choosing, extend the in-class case study into a fuller written analysis: the rationale for the modeling approach, the workflow, metrics appropriate to the question, and a critical reflection on limitations. Collaboration on the analysis is encouraged; write-ups are individual.
+
+**Final project.** An original SML analysis using data of your choosing (your own research data is encouraged), reported in a Quarto document. Emphasize *why* you used SML (relative to regression or another approach); use feature engineering and cross-validation to refine your model; and interpret your model by going beyond accuracy to the specific metrics suited to your aims. Students pursuing Units 5–7 topics (embeddings, neural networks, or few-/zero-shot approaches) are encouraged to compare them against a simpler supervised baseline. A one-page proposal is due week 10; a project workshop is held week 13; the project is due during finals week.
+
+### Unit 1: Supervised Machine Learning Foundations
+
+*Description:* How is prediction different from explanation? A gentle introduction to SML by drawing out similarities to and differences from a regression modeling approach.
+
+*Assignment:* Case study modeling graduation rates across thousands of U.S. higher education institutions (IPEDS data); badge applying the prediction-vs.-explanation distinction to a question in your own field.
+
+### Unit 2: Workflows With Training and Testing Data
+
+*Description:* The roles of training and testing data and when to use them in an SML workflow.
+
+*Assignment:* Case study predicting students' withdrawal from a course using the Open University Learning Analytics Dataset (OULAD); badge fitting and evaluating a model on a held-out test set.
+
+### Unit 3: Interpreting Prediction Metrics
+
+*Description:* The confusion matrix and the metrics used to interpret dichotomous predictions—precision, recall, PPV, NPV, F-score, and AUC—and how to choose among them given the stakes of an analysis.
+
+*Assignment:* Case study continuing with the OULAD and logistic regression; badge selecting and justifying metrics for a prediction problem in your own research area.
+
+### Unit 4: Making Models Better
+
+*Description:* Feature engineering and cross-validation: improving predictions without biasing them, and tuning a boosted decision tree model.
+
+*Assignment:* Case study with fine-grained OULAD interaction data; badge tuning a model and reporting the effect.
+
+### Unit 5: Embeddings From Local and Cloud LLMs
+
+*Description:* Representing text as data: from word counts and TF-IDF to embeddings produced by language models—generated locally (Ollama) and via a cloud API—and used as features in the same SML workflows, with attention to cost, privacy, and reproducibility trade-offs.
+
+*Assignment:* Case study classifying text three ways (TF-IDF, local embeddings, cloud embeddings) with a common workflow; badge embedding and classifying a small text dataset from your own field, justifying the local-vs.-cloud choice.
+
+### Unit 6: Neural Networks *(flex unit)*
+
+*Description:* From logistic regression to multilayer perceptrons: what neural networks add—and when, for the tabular data typical of EHHS research, they don't outperform well-tuned simpler models. Depending on pacing and class interests, this unit runs in full or as an overview plus final project workshop.
+
+*Assignment:* Case study comparing logistic regression, a boosted tree, and a neural network on the same prediction task; badge tuning one neural network hyperparameter and judging whether the added complexity was worth it.
+
+### Unit 7: Newer SML Techniques: Few-Shot and Zero-Shot Learning
+
+*Description:* Can we make trustworthy predictions with few—or zero—labeled examples? Zero- and few-shot classification with LLMs and LLMs as annotators, validated with the Unit 3 machinery: agreement with human coders and metrics on a held-out gold standard.
+
+*Assignment:* Capstone case study comparing four approaches (TF-IDF, embeddings, zero-shot, few-shot) on one classification task; badge writing and validating a zero-/few-shot labeling protocol for a construct from your own research.
+
+## Generative AI
+
+You are free to use generative AI tools, but please disclose specifically how you have used any generative AI tools in your work. Be mindful of how such tools can lead you to not do thinking and coding that can be of value—both for learning and in terms of the success of your work. You must do this in a brief statement with specific, concrete ways you have used it.
+
+Note that in Units 5 and 7, LLMs are themselves the object of study; unit-specific guidelines will distinguish between using an LLM *as part of your analysis* (expected and documented in your methods) and using one *as a writing or coding assistant* (permitted with disclosure, as above).
+
+## University Policies
+
+### Academic Integrity
+
+"An essential feature of the University of Tennessee, Knoxville is a commitment to maintaining an atmosphere of intellectual integrity and academic honesty. As a student of the university, I pledge that I will neither knowingly give nor receive any inappropriate assistance in academic work, thus affirming my own personal commitment to honor and integrity."
+
+### Title IX Policy
+
+University of Tennessee faculty are committed to supporting our students and upholding gender equity laws as outlined by Title IX.
+
+Please be aware that if you choose to confide in a faculty member regarding an issue of sexual harassment (including sexual assault, dating violence, domestic violence, and stalking), sexual exploitation, and retaliation (prohibited conduct) we are obligated to inform the University's Office of Title IX. They can assist you in connecting with all possible resources both on- and off-campus.
+
+If you would like to speak with someone confidentially, the Student Counseling Center (865-974-2196) and the Student Health Center (865-974-3135) are both confidential resources.
+
+For additional resources and information, visit <https://titleix.utk.edu>.
+
+### University Civility Statement
+
+Civility is genuine respect and regard for others: politeness, consideration, tact, good manners, graciousness, cordiality, affability, amiability and courteousness. Civility enhances academic freedom and integrity, and is a prerequisite to the free exchange of ideas and knowledge in the learning community. Our community consists of students, faculty, staff, alumni, and campus visitors. Community members affect each other's well-being and have a shared interest in creating and sustaining an environment where all community members and their points of view are valued and respected. Affirming the value of each member of the university community, the campus asks that all its members adhere to the principles of civility and community adopted by the campus: <http://civility.utk.edu/>.
+
+### Disability Services
+
+Any student who feels they may need an accommodation based on the impact of a disability should contact Student Disability Services in Dunford Hall, at 865-974-6087, or by video relay at 865-622-6566, to coordinate reasonable academic accommodations.
+
+### Your Role in Improving Teaching and Learning Through Course Assessment
+
+At UT, it is our collective responsibility to improve the state of teaching and learning. During the semester, you may be requested to assess aspects of this course either during class or at the completion of the class. You are encouraged to respond to these various forms of assessment as a means of continuing to improve the quality of the UT learning experience.
+
+### Basic Needs
+
+Any student who faces challenges securing their food or housing and believes they may affect their performance in the course is urged to contact the Dean of Students (974-HELP or via <https://dos.utk.edu/>) for support. Furthermore, please contact the instructor if you are comfortable doing so.
+
+### Key Campus Resources for Students
+
+- Center for Career Development (career counseling and resources; HIRE-A-VOL job search system)
+- Course Catalogs (listing of academic programs, courses, and policies)
+- Hilltopics (campus and academic policies, procedures, and standards of conduct)
+- OIT HelpDesk: (865) 974-9900
+- Schedule of Classes/Timetable
+- Student Health Center (visit the site for a list of services)
+- Student Success Center (academic support resources)
+- University Libraries (access to library resources, databases, course reserves, and services)
+
+---
+
+The instructor reserves the right to revise, alter or amend this syllabus as necessary. Students will be notified in writing / email of any such changes.
+
+*Units 1–4 and the final project design are adapted from supervised machine learning modules developed for the [LASER Institute](https://www.fi.ncsu.edu/projects/laser-institute/).*

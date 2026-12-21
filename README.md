@@ -6,7 +6,7 @@ Machine learning is increasingly prevalent in education, health, and the human s
 
 Units 1–4 are adapted from the [LASER Institute](https://www.fi.ncsu.edu/projects/laser-institute/) [supervised machine learning modules](https://github.com/laser-institute/supervised-machine-learning). Units 5–7 are new for this course and are under development; see each unit's README for its outline.
 
-📄 **[Syllabus](syllabus.md)**
+📄 **[Syllabus](syllabus.qmd)**
 
 ## Course Units
 
